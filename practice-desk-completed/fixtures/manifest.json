@@ -1,0 +1,66 @@
+[
+  {
+    "path": "README.txt",
+    "bytes": 1401
+  },
+  {
+    "path": "02_Meridian_Venue_Works/02_credit_note_with_original_reference.pdf",
+    "bytes": 46178
+  },
+  {
+    "path": "02_Meridian_Venue_Works/01_steel_distributor_invoice.pdf",
+    "bytes": 49797
+  },
+  {
+    "path": "02_Meridian_Venue_Works/04_GST_sectionwise_invoice_register.pdf",
+    "bytes": 72250
+  },
+  {
+    "path": "02_Meridian_Venue_Works/03_manufacturer_registration_scan.pdf",
+    "bytes": 157703
+  },
+  {
+    "path": "03_Cedar_Fulfilment/02_vendor_agreement_24_pages.pdf",
+    "bytes": 110043
+  },
+  {
+    "path": "03_Cedar_Fulfilment/03_mixed_packet_handwritten_receiving_log.pdf",
+    "bytes": 253202
+  },
+  {
+    "path": "03_Cedar_Fulfilment/01_cold_chain_service_notice.pdf",
+    "bytes": 68032
+  },
+  {
+    "path": "01_Juniper_Transit/02_timber_handwritten_scan.pdf",
+    "bytes": 627351
+  },
+  {
+    "path": "01_Juniper_Transit/01_steel_tax_invoice.pdf",
+    "bytes": 49995
+  },
+  {
+    "path": "01_Juniper_Transit/03_safety_footwear_invoice.pdf",
+    "bytes": 46319
+  },
+  {
+    "path": "04_OCR_And_Recovery/03_scanned_invoice.png",
+    "bytes": 86847
+  },
+  {
+    "path": "04_OCR_And_Recovery/timber_invoice_handwritten_rotated.jpg",
+    "bytes": 306953
+  },
+  {
+    "path": "04_OCR_And_Recovery/01_text_invoice.pdf",
+    "bytes": 2167
+  },
+  {
+    "path": "04_OCR_And_Recovery/corrupted_invoice_expected_failure.pdf",
+    "bytes": 59
+  },
+  {
+    "path": "04_OCR_And_Recovery/timber_invoice_handwritten_page.png",
+    "bytes": 637055
+  }
+]

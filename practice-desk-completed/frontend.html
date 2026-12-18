@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Practice Desk</title>
+<style>
+:root{--ink:#26324a;--muted:#748096;--line:#e5e9f1;--bg:#f7f8fc;--lav:#eeeaff;--blue:#dff0ff;--mint:#e2f5ec}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px Inter,system-ui,Arial}
+header{background:white;border-bottom:1px solid var(--line);padding:18px 28px;display:flex;justify-content:space-between;align-items:center}
+.brand{font-weight:800;font-size:20px}.brand span{color:#8977cf}.shell{max-width:1180px;margin:28px auto;padding:0 20px}
+.top{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:22px}.eyebrow{color:#8977cf;text-transform:uppercase;letter-spacing:1.5px;font-size:11px;font-weight:800}
+h1{font-size:30px;margin:5px 0}p{color:var(--muted);margin:5px 0}
+select,button,input{font:inherit;border:1px solid var(--line);border-radius:10px;padding:11px;background:white;color:var(--ink)}
+button{background:#7565bd;color:white;border:0;font-weight:700;cursor:pointer}button.secondary{background:white;color:var(--ink);border:1px solid var(--line)}
+.layout{display:grid;grid-template-columns:260px 1fr;gap:18px}.panel,.card{background:white;border:1px solid var(--line);border-radius:16px;padding:18px}
+.panel h3{margin:0 0 12px}.client{display:block;width:100%;text-align:left;background:white;color:var(--ink);border:1px solid transparent;margin:5px 0;padding:12px}.client.active{background:var(--lav);border-color:#d9d0ff}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}.stat{padding:15px;border-radius:13px;background:#f7f5ff}.stat:nth-child(2){background:#eef7ff}.stat:nth-child(3){background:#eff9f3}.num{font-size:24px;font-weight:800}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:14px}.drop{border:1.5px dashed #c9c5df;border-radius:13px;padding:20px;text-align:center}
+input[type=file]{max-width:100%;border:0}.list{margin-top:12px}.doc{padding:12px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}.pill{font-size:11px;padding:5px 9px;border-radius:99px;background:#f0eff6}.Ready{background:var(--mint)}.Failed{background:#ffe9e9}.Queued,.Processing{background:#fff4db}
+.chat{margin-top:15px}.chatrow{display:flex;gap:8px}.chatrow input{flex:1}.result{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px;background:#fcfcff}.small{font-size:12px;color:var(--muted)}pre{white-space:pre-wrap;font:13px/1.5 inherit;max-height:220px;overflow:auto}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.actions{grid-template-columns:1fr}.top{display:block}.stats{grid-template-columns:1fr 1fr}}
+</style></head><body>
+<header><div class="brand">✦ Practice <span>Desk</span></div><div class="small"><b id="who"></b> <button id="logout" class="secondary" hidden>Sign out</button></div></header>
+<div class="shell" id="auth" hidden>
+<section class="card"><h2>Sign in</h2><form id="login"><label>Email <input name="email" type="email" required></label>
+<label>Password <input name="password" type="password" minlength="12" required></label> <button>Sign in</button></form></section>
+<section class="card chat"><h2>Create an account and practice</h2><form id="signup">
+<label>Name <input name="name" required></label> <label>Practice <input name="firm_name" required></label>
+<label>Email <input name="email" type="email" required></label> <label>Password <input name="password" type="password" minlength="12" required></label>
+<button>Create account</button></form></section><p id="authError" role="alert"></p></div>
+<div class="shell" id="workspace" hidden><div class="top"><div><div class="eyebrow">Document intelligence for accountants</div><h1 id="clientTitle">Client workspace</h1><p>Review paperwork, inspect extracted text and find evidence across client documents.</p></div>
+<label class="small">Active firm <select id="firm"></select></label></div>
+<div class="layout"><aside class="panel"><h3>Client workspaces</h3><div id="clients"></div>
+<form id="createClient" hidden><label>Client name <input name="name" required></label> <button>Create workspace</button></form>
+<form id="assignClient" hidden><label>Account email <input name="email" type="email" required></label>
+<label>Role <select name="role"><option value="accountant">Accountant</option><option value="client">Client user</option></select></label> <button>Assign to workspace</button></form>
+<p id="workspaceMessage" role="status"></p></aside>
+<main><div class="stats"><div class="stat"><div class="small">Documents</div><div class="num" id="count">0</div></div><div class="stat"><div class="small">Ready</div><div class="num" id="ready">0</div></div><div class="stat"><div class="small">Needs attention</div><div class="num" id="failed">0</div></div></div>
+<div class="actions"><section class="card"><h3>Upload documents</h3><p>PDF, PNG or JPEG · 20 MB per file · 10 files per batch · 50 PDFs per workspace</p><div class="drop"><input id="file" type="file" multiple accept=".pdf,.png,.jpg,.jpeg"><p class="small">A document ID is returned before processing starts.</p><button id="upload">Upload files</button></div><div id="uploadResults" role="status"></div></section>
+<section class="card"><h3>Workspace activity</h3><p>Recent processing jobs</p><div id="docs" class="list">No documents yet.</div></section></div>
+<section class="card chat"><h3>Ask your documents</h3><p>Searches only Ready documents in the selected client workspace. No external AI key is required.</p>
+<label>Search scope <select id="searchScope"><option value="">All Ready documents</option></select></label>
+<div class="chatrow"><input id="question" maxlength="1000" placeholder="e.g. What is the GSTIN of the timber supplier?"><button id="ask">Search evidence</button></div><div id="answer" aria-live="polite"></div></section>
+<section class="card chat"><h3>Inspect extracted pages</h3><p class="small">Select a document below to inspect page-level transcription.</p><div id="inspect"></div></section>
+</main></div></div>
+<script src="/frontend.js" defer></script></body></html>
